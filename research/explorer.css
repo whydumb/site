@@ -1,0 +1,9 @@
+.research-mode #board,.research-mode #logs-panel,.research-mode #hero,.research-mode #filters,.research-mode #feed,.research-mode #analysis,.research-mode #status{display:none}
+#explorer{margin-top:16px}#explorer .team-name{font-weight:700}.research-actions,.people-grid{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.research-actions{padding:0 22px 15px;justify-content:space-between}.research-actions label{border:none;padding:0}.research-actions button{color:#006e65}
+.handles{display:block;line-height:1.6;font-weight:400;margin-top:4px}.handles a{color:#536b75;margin-right:5px}.people-grid>a{padding:8px 12px;border:1px solid #d4e4df;border-radius:8px}
+.crumb{margin-bottom:12px}.docs ul{padding-left:20px}.docs li{margin:7px 0}.wide{overflow-x:auto}.wide table{border-collapse:collapse;width:100%}
+#explorer .docs td,#explorer .docs th{padding:7px 10px;border-bottom:1px solid #edf1f2;text-align:left}.docs svg{max-width:780px;width:100%;display:block}
+#explorer .case-caption{margin-top:12px}#people-search{border:1px solid #cdd9dc;border-radius:7px;padding:8px 12px;min-width:195px}
+@media(max-width:650px){#explorer .standings table{min-width:520px}.people-grid{gap:6px}#explorer .research-actions{padding:0 12px 10px}.handles{white-space:normal}}
+.source-excerpt{color:#526471;font-size:13px;margin:3px 0}.research-mode #scores em{display:none}
