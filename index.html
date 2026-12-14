@@ -1,0 +1,405 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QTrace · Google Quantum AI</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172638;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;--green:#007c6e;--line:#e3e8ed;--gray:#647285}
+header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1150px,92%);margin:auto}nav,nav strong,.intro,#hero,#tabs,#filters,label,.row,.links,.pair{display:flex;align-items:center}nav{height:68px;gap:18px}nav strong{font:750 23px Arial;letter-spacing:-1px;gap:7px}.divider{height:20px;border-left:1px solid #d9dfe6}.brand{font:600 14px Arial;letter-spacing:0;color:#475465}a{text-decoration:none;color:var(--green)}a:hover{text-decoration:underline}.out{margin-left:auto;color:#364558;font-size:13px;font-weight:600}
+.intro{justify-content:space-between;margin:30px 0 21px;color:var(--gray);align-items:end;letter-spacing:0}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1.3px;color:#132235;margin-bottom:2px}#status,#count,footer,small{font-size:12px;color:var(--gray)}
+section,.panel{background:white;border:1px solid #dde4e9;border-radius:15px;box-shadow:0 2px 4px #1c344505;overflow:hidden}
+#hero{padding:21px 29px;gap:35px}#metric{min-width:232px;border-right:1px solid var(--line);padding:5px 18px 5px 0}#metric b{font-size:14px}#metric strong{display:block;font:650 39px/1.4 Arial;letter-spacing:-1.6px;margin:5px 0}#metric small{margin-left:7px}#plot{flex:1;min-width:0}#plot svg{display:block;width:100%;height:158px;overflow:visible}svg text{font:12px Arial;fill:#718093;letter-spacing:0}g[role]{cursor:pointer}g[role]:hover circle:last-child,g[role]:focus circle:last-child{stroke-width:4}
+button,input,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none}button{padding:0}#tabs{gap:25px;margin-top:22px;border-bottom:1px solid #dce3e8}#tabs button{padding:10px 1px 13px;color:var(--gray);font-weight:650;font-size:16px;border-bottom:3px solid transparent}#tabs .active{color:var(--green);border-color:currentColor}em{font:600 12px Arial;background:#e9edf1;color:#556275;border-radius:6px;padding:3px 7px;margin-left:6px}.active em,.gain{background:#e1f6ed;color:#007958}
+#filters{gap:9px;margin:18px 0 14px}label,select,.links a{background:white;border:1px solid #dce2e8;border-radius:8px;padding:8px 12px;height:38px;font-size:13px}label{gap:8px;color:var(--gray)}input{cursor:text;outline:none;width:190px;color:#152434}label:focus-within{border-color:var(--green)}select{min-width:120px}#count{margin-left:auto}#filters[hidden]{display:none}
+.row{width:100%;text-align:left;display:grid;grid-template-columns:1.05fr 1.34fr 2.05fr 1.14fr .74fr 3.3fr 14px;gap:8px;padding:15px 21px;border-bottom:1px solid #edf0f3;font-size:13px}.row:last-child{border:0}.row.head{background:#f9fafb;color:#657386;font-size:12px;padding-block:11px;font-weight:600}button.row:hover,button.row:focus-visible,button.row.hover{background:#f0faf8}.num,.gain,time{font-variant-numeric:tabular-nums;letter-spacing:0}.num{font:14px Arial}.num span{color:#667488}.num i{font-style:normal;color:#8b98a6;margin:0 7px}.gain{display:inline-block;border-radius:6px;font:600 13px Arial;padding:5px 8px;justify-self:start}.neg{background:#ffeded;color:#bb3c3c}.neutral{color:#738093;background:#eff2f5}.who{font:600 14px Arial;overflow-wrap:anywhere}.tag{display:inline-block;font:600 12px/1.5 Arial;color:#5356b6;background:#efefff;border-radius:5px;padding:2px 7px;margin-right:8px;letter-spacing:0}.invsqrt{color:#1f62af;background:#e9f3ff}.muted{color:var(--gray);background:#eef1f5}.arrow{color:#8591a0;font:21px Arial}time{font-size:12px;color:#536176}time small{display:block}.method{letter-spacing:-.04em;word-break:keep-all}footer{text-align:center;padding:22px 0 38px}
+dialog{width:min(590px,95%);border:0;border-radius:17px;padding:30px;color:inherit;max-height:90vh}dialog::backdrop{background:#0a1c3266;backdrop-filter:blur(2px)}form button{float:right;font:26px Arial;width:34px;background:#f2f5f8;border-radius:50%;height:34px}h2{font-size:21px;margin:6px 0 13px}h3{font-size:14px;margin:20px 0 6px}p{white-space:pre-wrap;overflow-wrap:anywhere}.pair{gap:10px;flex-wrap:wrap}.pair .num{font-size:24px}.box,pre{background:#f5f7fa;border-radius:9px;padding:14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 monospace}.links{gap:7px;flex-wrap:wrap;margin:10px 0}.links a{height:auto;font-weight:600}.primary{background:var(--green)!important;color:white}.empty{padding:30px;text-align:center;color:var(--gray)}.docs{margin-top:16px;padding:20px}.docs summary{cursor:pointer;padding:10px 0;font-weight:600}.docs details+details{border-top:1px solid var(--line)}.docs small{display:block;font-weight:400}.docs h3{margin-top:0}.before{background:#fff0ef}.after{background:#e9f9f2}
+@media(max-width:1000px){.row{grid-template-columns:1fr 1.2fr 1.7fr 1fr .65fr 2.2fr 12px;padding:12px;gap:5px}.num{font-size:13px}.num i{margin:0 3px}#metric{min-width:195px}#hero{gap:15px;padding:16px}}
+@media(max-width:780px){.brand,.divider,.head.row,#count{display:none}.intro{display:block;font-size:12px;margin:18px 0 13px}h1{font-size:24px}#status{display:block;margin-top:5px}#hero{display:block}#metric{border:0;padding:0}#metric strong{font-size:30px;display:inline-block;margin-right:10px}#metric b{display:block}#plot svg{height:135px}#tabs{margin-top:8px}#filters{flex-wrap:wrap;margin:12px 0}label{width:100%}input{flex:1}select{flex:1;max-width:48%}.row{grid-template-columns:1fr auto auto 12px;gap:9px 5px;padding:15px}.row time{grid-area:1/2/2/4;text-align:right}time small{display:inline}.num{grid-area:2/1/3/3;font-size:16px}.row .method{grid-area:3/1/4/5}.rank{grid-area:4/1/5/4;font-size:12px;color:var(--gray)}.rank:before{content:'당시 순위 '}.arrow{grid-area:2/4}.gain{font-size:12px}.pair .num{font-size:18px}dialog{padding:19px}}
+@media(max-width:780px){
+ #metric b{display:inline-block}#metric small:first-of-type{margin-right:50px}
+ #metric strong{display:block;line-height:1.15}#plot{margin-top:10px}
+ .row .who{grid-area:1/1}.row .gain,.row>small{grid-area:2/3}
+ .row time{grid-area:1/2/2/5}.row .num{grid-area:2/1/3/3}
+ .row{grid-template-columns:minmax(0,1fr) auto auto 12px}
+ .row .method{grid-area:3/1/4/5}.row .rank{grid-area:4/1/5/5}
+ .row .arrow{grid-area:2/4}
+}
+@media(max-width:370px){.row .num{font-size:14px}.row{padding:12px 8px}}
+
+#hero[hidden]{display:none}
+.case-tools{display:flex;align-items:center;gap:10px;margin:18px 0}
+.case-tools label{background:none;border:0;width:auto;height:auto;padding:0;color:#475666}
+.case-summary{padding:22px 25px;background:#e8f4ef;border-color:#c7e1d5}
+.case-summary small,.case-detail>small,.case-card small{color:#356458;font:600 12px/1.6 "IBM Plex Mono",monospace}
+.case-summary h2,.case-detail h2{margin:6px 0;font-size:clamp(18px,2vw,23px);letter-spacing:-.04em}
+.case-summary p,.case-caption{color:#526471;font-size:13px}
+.case-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
+.case-card{display:grid;text-align:left;gap:2px;background:white;padding:16px 20px;border:1px solid var(--line);border-radius:12px}
+.case-card[aria-pressed=true]{border:2px solid var(--green);padding:15px 19px;background:#f6fcf9}
+.case-card:hover{background:#f0f8f4}.case-card h3{font-size:18px;margin:0}
+.case-card span{color:#526471;font-size:13px}.case-card strong{margin-top:12px;font:600 27px/1.3 "IBM Plex Mono",monospace}
+.case-detail{margin-top:16px;padding:20px 25px}.case-detail h3{margin:18px 0 4px}
+.case-result{padding:12px 0;border-bottom:1px solid var(--line)}
+.case-result a{display:inline-block;margin-left:8px;font-size:13px}
+.case-record{display:grid;grid-template-columns:130px 1fr auto 12px;width:100%;align-items:center;gap:12px;padding:12px 0;text-align:left;border-top:1px solid var(--line)}
+.case-record:hover{color:var(--green)}.case-detail .case-caption{margin-bottom:10px}
+@media(max-width:600px){.case-cards{gap:5px}.case-card,.case-card[aria-pressed=true]{padding:8px}.case-card[aria-pressed=true]{padding:7px}.case-card h3{font-size:15px}.case-card small,.case-card span{font-size:11px}.case-card strong{font-size:19px}.case-detail,.case-summary{padding:15px}.case-record{grid-template-columns:1fr auto;gap:4px 8px}.case-record time{grid-column:1/-1}.case-record span:last-child{display:none}#tabs{gap:15px}}
+
+.ranking-view{background:#ecf1f3}
+.ranking-view header{background:#102a31;border-color:#214149}
+.ranking-view nav strong,.ranking-view .out{color:#ecfff9}.ranking-view .brand{color:#b1c7cb}
+.ranking-view nav svg{stroke:#6ee5bd}.ranking-view nav svg circle{fill:#6ee5bd}
+.ranking-view .intro{position:relative;overflow:hidden;align-items:center;margin:22px 0 0;padding:35px clamp(18px,4vw,48px);min-height:145px;border-radius:14px;color:#add4ce;background:linear-gradient(100deg,#14343a 36%,transparent),repeating-linear-gradient(90deg,transparent 0 28px,#60b6a52b 29px 30px),repeating-linear-gradient(0deg,transparent 0 28px,#60b6a52b 29px 30px),#1a4848}
+.ranking-view .intro:after{content:"";position:absolute;right:9%;width:80px;height:80px;border:2px solid #5ddcba;border-radius:19px;transform:rotate(45deg);box-shadow:0 0 0 11px #1c5554,0 0 0 12px #52b8a6,0 0 0 25px #1a4848,0 0 0 26px #42958b;pointer-events:none}
+.ranking-view .intro>div{z-index:1}.ranking-view h1{color:white;font-size:clamp(27px,4vw,43px);line-height:1.3}.ranking-view #status{display:none}
+.board-modes{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.board-modes a{color:#34525a;background:white;border:1px solid #c8d6d8;padding:7px 14px;border-radius:7px;font-weight:650}
+.board-modes a[aria-current=page]{background:#17463f;border-color:#17463f;color:white}
+.standings{border-radius:13px}.board-tools,.board-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px}
+.board-tools h2{margin:0 0 2px}.board-tools p,.board-bottom{font-size:12px;color:#506574}
+#board-search{border:1px solid #cdd9dc;border-radius:7px;padding:8px 12px;font-size:14px;max-width:210px}
+.standings table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.standings th,.standings td{padding:10px 22px;text-align:left;border-block-start:1px solid #e5ecee}
+.standings th{background:#f2f6f6;color:#4c6570;font-size:12px}
+.standings td:first-child,.standings th:first-child{width:80px;text-align:center}
+.standings td:nth-child(2){font-weight:650}.standings td:nth-child(n+3),.standings th:nth-child(n+3){text-align:right}
+.standings td:nth-child(3){font:600 16px/1.4 "IBM Plex Mono",monospace;color:#14564e}
+.standings td button{color:#006e65;text-align:left}.standings tbody tr:hover{background:#f6fbfa}
+.position{display:inline-block;min-width:29px;text-align:center;padding:3px;border-radius:6px;color:#405966;font:600 14px/1.4 monospace}
+.pos-1{background:#fae6ac;color:#754e07}.pos-2{background:#dce6ef;color:#3b576a}.pos-3{background:#f4dfce;color:#7a4730}
+.board-bottom{border-top:1px solid var(--line);padding-block:12px}.board-bottom button{border:1px solid var(--line);border-radius:5px;width:30px;font-size:19px}.board-bottom button:disabled{opacity:.35;cursor:default}#page-num{margin:0 12px}
+@media(max-width:650px){.ranking-view .intro{min-height:115px}.ranking-view .intro:after{right:-35px;opacity:.45}.board-tools{align-items:start;flex-direction:column;padding:15px}#board-search{width:100%;max-width:none}.board-modes{gap:4px}.board-modes a{padding:6px 9px}.standings td,.standings th{padding:9px 5px}.standings td:first-child,.standings th:first-child{width:42px}.standings td:nth-child(2){font-size:13px;overflow-wrap:anywhere}.standings td:nth-child(3){font-size:13px}.standings td:last-child{font-size:11px}.standings th:last-child,.standings td:last-child{padding-right:9px}#tabs{gap:12px}#tabs button{font-size:14px}#tabs em{margin-left:1px}}
+.log-list>div{padding:12px 0;border-top:1px solid var(--line)}.log-list p{margin:4px 0}
+@media(max-width:650px){#tabs{gap:8px;flex-wrap:wrap}#tabs em{display:none}.standings th:nth-child(5),.standings td:nth-child(5){max-width:70px}.standings td:last-child{white-space:normal}}
+</style>
+<header><nav><strong><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#007e72" stroke-width="2.7"><ellipse cx="18" cy="18" rx="16" ry="8" transform="rotate(45 18 18)"/><ellipse cx="18" cy="18" rx="16" ry="8" transform="rotate(-45 18 18)"/><circle cx="18" cy="18" r="3" fill="#007e72" stroke="none"/></svg>QTrace</strong><span class="divider"></span><span class="brand">Google Quantum AI</span><a class="out" href="https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation" target="_blank" rel="noreferrer">Kaggle 대회 ↗</a></nav></header>
+<main>
+<div class="intro"><div><h1>퀀텀 리더보드</h1><div>Verifiable Quantum Circuit Compilation</div></div><span id="status"></span></div>
+<section id="hero"><div id="metric"></div><div id="plot"></div></section>
+<div id="tabs"><button id="leaders">리더보드</button><button id="logs">활동 로그</button><button id="cases">과제 분석</button><button id="scores">점수 기록</button><button id="docs">설명 변경</button></div>
+<div id="filters"><label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="팀 또는 기법 검색" aria-label="팀 또는 기법 검색"></label><select id="team" aria-label="팀 선택"></select><select id="tag" aria-label="기법 선택"></select><span id="count"></span></div>
+<div id="board" hidden>
+  <div class="board-modes" aria-label="순위표 선택"></div>
+  <section class="standings">
+    <div class="board-tools"><div><h2 id="board-title"></h2><p id="board-meta"></p></div>
+    <input type="search" id="board-search" aria-label="순위표 팀 검색" placeholder="팀 이름 검색"></div>
+    <table><thead></thead><tbody></tbody></table>
+    <div class="board-bottom"><span id="board-count"></span><div><button id="prev-page" aria-label="이전 페이지">‹</button><span id="page-num"></span><button id="next-page" aria-label="다음 페이지">›</button></div></div>
+  </section></div>
+<div id="logs-panel" hidden></div><div id="analysis" hidden></div><div id="feed"></div><footer>공개 자료 기준 · 시간은 한국 표준시(KST) · 순위는 각 기록의 확인 시점 기준</footer>
+</main><dialog id="detail"><form method="dialog"><button aria-label="닫기">×</button></form><article></article></dialog>
+<script>const db={"rows": [{"team": "17194714", "id": "57596361", "t": "2026-10-24T13:51:19.913Z", "score": "1.00000", "rank": 653, "content": "reference reproduction — all three benchmarks = baseline", "tag": "기준선", "ko": "세 벤치마크의 기준 회로 재현", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/notes/SUBMISSIONS.md?plain=1#L14", "note": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/notes/E1_REPRODUCE.md", "code": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/src/common/make_submission.py", "desc": "", "commit": "https://github.com/any-context/kaggle-google-quantum-ai/commit/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6", "report": "E1"}, {"team": "17194714", "id": "57612302", "t": "2026-10-25T01:03:44Z", "score": "1.04644", "rank": 652, "content": "invsqrt `opt3` (E3)", "tag": "invsqrt", "ko": "opt3 회로로 큐비트 260개에서 239개로 축소", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/notes/SUBMISSIONS.md?plain=1#L15", "note": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/notes/E3_INVSQRT.md", "code": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/src/common/invsqrt_opt_circuit.py", "desc": "", "commit": "https://github.com/any-context/kaggle-google-quantum-ai/commit/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6", "report": "E3"}, {"team": "17194714", "id": "57617295", "t": "2026-10-25T04:51:52.263Z", "score": "1.04905", "rank": 681, "content": "invsqrt `opt3` + 3-register Horner qubit trade (E4)", "tag": "invsqrt", "ko": "Horner 레지스터 3개로 큐비트 2개 절감", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/notes/SUBMISSIONS.md?plain=1#L16", "note": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/notes/E4_SUBMISSION.md", "code": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/src/invsqrt/invsqrt_opt3_circuit.py", "desc": "E4 invsqrt Q=237 (T=7334, 3x Horner reg, 0-Toffoli -2q vs E3)", "commit": "https://github.com/any-context/kaggle-google-quantum-ai/commit/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6", "report": "E4"}, {"team": "17194714", "id": "57618221", "t": "2026-10-25T05:32:54.983Z", "score": "1.08145", "rank": 678, "content": "invsqrt `flags`: binary `s` (4 bit) replaces 10-bit thermometer (E5)", "tag": "invsqrt", "ko": "플래그 인코딩을 10비트에서 4비트 이진수로 변경", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/notes/SUBMISSIONS.md?plain=1#L17", "note": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/notes/E5_FLAGS.md", "code": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/src/invsqrt/invsqrt_flags_circuit.py", "desc": "E5 invsqrt flags: binary s (4b) replaces 10b thermometer, Q=231 T=6852", "commit": "https://github.com/any-context/kaggle-google-quantum-ai/commit/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6", "report": "E5"}, {"team": "17194714", "id": "57623058", "t": "2026-10-25T08:27:07Z", "score": "1.09489", "rank": 713, "content": "dqi multiply-register safe freeze (E7)", "tag": "dqi", "ko": "곱셈 레지스터의 일부 비트를 고정", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/notes/SUBMISSIONS.md?plain=1#L18", "note": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/notes/E7_DQI_SAFE_FREEZE.md", "code": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/src/dqi/e7_build.py", "desc": "", "commit": "https://github.com/any-context/kaggle-google-quantum-ai/commit/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6", "report": "E7"}, {"team": "17194714", "id": "57625941", "t": "2026-10-25T10:07:51.693Z", "score": "1.11751", "rank": 710, "content": "dqi CSWAP-register stacked freeze (E8)", "tag": "dqi", "ko": "곱셈에 이어 CSWAP 레지스터도 고정", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/notes/SUBMISSIONS.md?plain=1#L19", "note": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/notes/E8_DQI_CSWAP_FREEZE.md", "code": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6/src/dqi/e8_build.py", "desc": "", "commit": "https://github.com/any-context/kaggle-google-quantum-ai/commit/9fc6e812f0d5f71dccb77f0488cc059a1c7344a6", "report": "E8", "breakdown": {"source": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/README.md#22-final-per-benchmark-decomposition", "ratios": {"invsqrt": 1.264800755, "dqi": 1.10341, "dfthcsos": 1.0}}}], "docs": {"readme": {"title": "GitHub README", "url": "https://github.com/any-context/kaggle-google-quantum-ai/blob/9c1c1d50cc926d66a239c33cfe6355934f9c90cb/README.md", "body": "# Google Quantum AI — Verifiable Quantum Circuit Compilation (2026) — Support Materials\n\nReproducibility package for our submissions to the Kaggle competition\n**\"Google Quantum AI — Verifiable Quantum Circuit Compilation\"**, published as required by\n**Rules §6.4 (Open Source and Prize Obligations, B.5 / B.7 / C.6.b)**.\n\nLicense: **Apache 2.0** (see [`LICENSE`](LICENSE)) — applies to the submission artifacts and to all\ncode in this repository.\n\n**Current leaderboard state: public score `1.11751`, rank `710`** (submission `57625941`,\n2026-10-25T10:07:51.693Z).\n\n---\n\n## 1. What this package is\n\nThe competition scores three independent circuit-compilation benchmarks. The overall score is the\ngeometric mean of the three cost ratios against a reference implementation:\n\n```\nScore = ( prod_{b=1..3}  baseline_cost_b / cost_b ) ** (1/3)\n```\n\n| benchmark | cost law (read from the shipped verifiers) |\n|---|---|\n| `invsqrt` | `cost = Q * C`,  `C = Toffoli + T/4`,  `Q = circuit.num_qubits` |\n| `dqi` | `cost = R(eps+) * Q**2 * T` |\n| `dfthcsos` | `cost = lambda_eff * T_total * Q_total`,  `lambda_eff = sqrt(E_gap * (2*Lambda - E_gap))` |\n\nThis repository contains:\n\n| Path | Contents |\n|---|---|\n| [`notes/`](notes/) | The eight methodology reports (`E1`–`E8`): reproduction of the reference solution, the optimization frontier, the invsqrt redesign, the dqi deviation analysis and the two dqi register-freeze constructions. **Written in Chinese.** |\n| [`notes/SUBMISSIONS.md`](notes/SUBMISSIONS.md) | Full submission ledger — every submission id, timestamp, package digest and measured public score. |\n| [`notes/REPO_PUBLISHED.md`](notes/REPO_PUBLISHED.md) | Publication evidence for this repository (URL, commit hash, timestamp, pre-push scan result). |\n| [`src/invsqrt/`](src/invsqrt/) | Constructors for the invsqrt submission: `opt3` and `flags` circuit builders, adder/projection libraries, equivalence and qubit-break instruments. |\n| [`src/dqi/`](src/dqi/) | Constructors for the dqi submission: the `E7` safe-freeze and `E8` CSWAP-freeze builders, union enumerators, fixpoint solvers, small-scale verifiers, and the stacked-zip packer. |\n| [`src/probes/`](src/probes/) | The probe instruments used to measure deviation rates, flag semantics, basis/predicate rules and register liveness on the real verifier. |\n| [`src/common/`](src/common/) | Submission assembly and format validation, the fast (simulation-free) cost model, and the end-to-end verifier runner. |\n| [`metrics/`](metrics/) | Machine-readable copy of the benchmark table above ([`scores.csv`](metrics/scores.csv), [`scores.json`](metrics/scores.json)). |\n\n### What is deliberately **not** in this repository\n\n* No competition data, no verifier sources, no submission binaries. `dqi.kmb` alone is ~887 MB and each\n  `submission.zip` is ~72 MB; the rules forbid redistributing the competition's own inputs anyway.\n  See §4 for how to re-obtain the inputs and rebuild them.\n* No credentials, cookies, session files or tokens of any kind. The package was scanned for\n  credential-shaped strings before publication — see [`notes/REPO_PUBLISHED.md`](notes/REPO_PUBLISHED.md).\n* No scraped forum content and no third-party material.\n\n---\n\n## 2. Results\n\n### 2.1 Submitted lineage\n\nSix submissions were spent over the competition window. Scores below are **measured public LB scores**,\nnot predictions.\n\n| # | submission id | submitted (UTC) | content | public score | rank at settle |\n|---|---|---|---|---|---|\n| 1 | `57596361` | 2026-10-24T13:51:19.913Z | reference reproduction (all three = baseline) | `1.00000` | 653 / 662 |\n| 2 | `57612302` | 2026-10-25T01:03:44Z | invsqrt `opt3` (E3) | `1.04644` | 652 / 769 |\n| 3 | `57617295` | 2026-10-25T04:51:52.263Z | invsqrt `opt3` + qubit trade (E4) | `1.04905` | 681 |\n| 4 | `57618221` | 2026-10-25T05:32:54.983Z | invsqrt `flags` binary-`s` encoding (E5) | `1.08145` | 678 |\n| 5 | `57623058` | 2026-10-25T08:27:07Z | dqi multiply-register safe freeze (E7) | `1.09489` | 713 |\n| 6 | **`57625941`** | **2026-10-25T10:07:51.693Z** | **dqi CSWAP-register stacked freeze (E8)** | **`1.11751`** | **710** |\n\nThe productive line is 1 → 6: **+11.75 %** overall, driven by two independent levers (§2.3).\n\n### 2.2 Final per-benchmark decomposition\n\n| benchmark | reference cost | our cost | ratio | note |\n|---|---:|---:|---:|---|\n| `invsqrt` | `Q=260`, `T=7,735`, `C=7,987.59`, score `2,076,774.23` | `Q=231`, `T=6,852`, `C=7,108.127187`, score `1,641,977.380` | **`1.264800755`** | three-salt verifier agreement, bit-for-bit |\n| `dqi` | `Q=1,893`, `T=5,725,109.856`, score `2.443946e13` | `Q=1,893`, `T=5,164,840.586`, `eps+ = 9.1042e-4` | **`1.103410`** | ratio under the *official salted* sample point |\n| `dfthcsos` | `Q=730`, `T=93,237`, score `3.3556e9` | unchanged | `1.000000` | no submission was spent on this benchmark |\n\n```\n(1.264800755 × 1.103409985 × 1.000000) ** (1/3) = 1.11751    \u003c- matches the measured 1.11751\n```\n\n### 2.3 The two levers, in one paragraph each\n\n**invsqrt — `flags` re-encoding (E5, ratio `1.26480`).** The reference carries a 10-bit *unary\nthermometer* `flags[k] = [s >= k+1]` tracking the number of leading zero pairs `s` of the input. We\nshowed `s` can be carried as a compact binary register and re-expanded on demand inside the two\ncontrol paths that actually read it (`_select_interval` never does), reducing the peak qubit count\n`Q` from 237 to **231** while *also* removing 482 Toffoli-equivalents (`T` 7,334 → **6,852**). The\ntrade is negative — qubits and gates fall together. Exhaustive equivalence over all inputs for\n`n_p = 2..6`, and three independent salted full verifier runs agreeing bit-for-bit.\n\n**dqi — register-freeze constructions (E7/E8, ratio `1.103410`).** The dqi score is\n`R(eps+) * Q^2 * T`, where `R` is a repetition factor driven by the sampled error rate. We\ncharacterised *where* the residual deviation on the frozen registers actually lives (E6), then built\ntwo successive freezes: a multiply-register freeze (E7) and a stacked CSWAP-register freeze (E8),\neach validated by enumerating the frozen site union and solving for a fixpoint, and each given a\nsmall-scale exhaustive correctness proof before pricing. The `T` side is sample-independent and was\nconfirmed bit-identical across independent salts; the `R` side moves with the sample point and is\nreported honestly in §3.\n\n---\n\n## 3. Honest limits of these claims\n\nThese are stated because §6.4 asks for a *reproducible methodology*, and a methodology that hides its\nown variance is not reproducible.\n\n1. **`R` contains a measurable \"salt lottery\".** The official scorer merges each row's `seed_salt`\n   with the submission hash; a different salt draws a different sample point. For our *final*\n   artifact, two independent salts both produced exactly **one** erroneous shot out of 102,400,\n   raising `eps+` from `8.6606e-4` (unsalted) to `9.1042e-4` and `R` by `+0.4593 %`. This is why the\n   measured `1.11751` sits `−0.00171` below the unsalted prediction `1.11922`. Both numbers are\n   reported; the residual against the *salted* model is `−0.00000` to five decimals.\n2. **Offline (`salt=''`) reproduction is optimistically biased by ≈ `+0.46 %`** on the dqi term.\n   Future budgets must report `LB_expected` and `LB_optimistic(k=0)` separately.\n3. **\"Zero violations over 102,400 shots\" is not a distributional guarantee.** The E8 post-mortem\n   proved the frozen sites *do* light up on other sample points; the magnitude is ~1 shot in 102,400\n   and the resulting `eps+` still passes the 1/16 threshold by a wide margin (`9.1e-4` vs `0.0625`).\n4. **`dfthcsos` was explored and then left alone.** The angle-preparation family accounts for 85.25 %\n   of its `T` and is expressible in closed form; the levers we could reach inside the remaining\n   budget were priced as unattractive. Ratio `1.000000` is therefore a deliberate choice, not an\n   oversight.\n5. **The reference reproduction is exact, not approximate.** Submission `57596361` scored exactly\n   `1.00000` with `contentLength = 73,803,082` bytes read back byte-for-byte identical to the local\n   archive. The scoring model was then confirmed in the other direction: `1.145898 ** (1/3) = 1.04644`\n   matched submission `57612302` to all five printed decimals.\n6. **No competition submission credit was spent on anything in this repository after 2026-10-25T10:07:51Z.**\n   Everything in `notes/E6` onward beyond the ledger is analysis and construction.\n\n---\n\n## 4. Reproducing our submission\n\n### 4.1 Compute environment (required by §6.4)\n\n| item | value |\n|---|---|\n| machine | Apple Silicon macOS, 8 cores, 16 GB RAM |\n| Python | 3.14.3, in an isolated venv |\n| libraries | `numpy` 2.5.3, `scipy` 1.18.1, `requests` |\n| native dependency | `kickmix` — **compiled locally from the Qualtran source tree** (the copy shipped with the competition data is CPython 3.13 / x86-64 Linux only) |\n| toolchain for `kickmix` | **Homebrew LLVM 20** (`clang`/`clang++`), `SDKROOT=$(xcrun --show-sdk-path)` |\n| resource note | the `dqi` verifier must run with `--max-workers 2`; the default of 4 peak at roughly 6 GB each and will exhaust a 16 GB machine |\n\n`kickmix` build recipe:\n\n```bash\ncd \u003cQUALTRAN_KICKMIX_SOURCE>          # a checkout of Qualtran `main` (only `main` has pyproject.toml)\nexport CC=/opt/homebrew/opt/llvm/bin/clang\nexport CXX=/opt/homebrew/opt/llvm/bin/clang++\nexport SDKROOT=$(xcrun --show-sdk-path)\n\"$VENV/bin/pip\" install ./kickmix\n```\n\n> **LLVM 20 is mandatory; Apple clang 15 will not work.** Apple clang 15 rejects C++20 parenthesized\n> aggregate initialisation (P0960) in `cmd/main_diagram.cc` (`RegisterId(reg_idx)`) and\n> `mem/stride_span.h:82` (`stride_ptr\u003cconst const BitId>(a, b)`). Upstream depends on P0960.\n\n### 4.2 Obtaining the competition inputs\n\nThe competition data and the Flash-THC starter-kit dataset are fetched from Kaggle's public data\nendpoints. Two things bite here and are worth recording:\n\n* **The download endpoint requires percent-encoded path separators.** A literal `/` in the `path`\n  segment returns `404` with an HTML error page (this was initially misread as a rules-acceptance\n  gate — `hasAcceptedRules` was `false` throughout and did not matter):\n\n  ```bash\n  # 404\n  .../api/v1/competitions/data/download/\u003cSLUG>/verifiers/invsqrt/verify_submission_invsqrt.py\n  # 200  ('/' -> '%2F')\n  .../api/v1/competitions/data/download/\u003cSLUG>/verifiers%2Finvsqrt%2Fverify_submission_invsqrt.py\n  ```\n\n* **Single-stream throughput is 200–320 KB/s**, which makes the 887 MB `dqi.kmb` a ~50 minute\n  download. Range-chunked parallel fetching (GCS honours `206`) reaches **3.18 MB/s — a 16× speedup**;\n  887 MB in 279 s. Authenticate with an API token supplied through the environment; **never commit\n  a token**, and never place one in a notebook cell.\n\nVerify every file by byte count and (where published) by SHA-256. Our reference reproduction\nconfirmed `FeMoCo76o113e.fcidump` at 128,128,348 B with the SHA-256 declared in the competition\n`README`.\n\n### 4.3 Rebuilding the three artifacts\n\nThe constructors in [`src/`](src/) are the scripts that produced the submitted circuits. The\n`invsqrt` and `dqi` members are rebuilt as follows (the `dfthcsos` member is the official sample,\ncopied through unchanged):\n\n```bash\n# ---- invsqrt: the E5 `flags` construction (Q=231, T=6852) ----\n\"$VENV/bin/python\" src/invsqrt/invsqrt_flags_circuit.py     # -> invsqrt_flags.kmb\n\"$VENV/bin/python\" src/invsqrt/e5_flags_check.py            # exhaustive equivalence, n_p = 2..6\n\"$VENV/bin/python\" src/invsqrt/e5_flags_measure.py          # Q / T / C measurement\n\n# ---- dqi: the E8 stacked CSWAP freeze ----\n\"$VENV/bin/python\" src/dqi/e8_union_trend.py                # frozen-site union\n\"$VENV/bin/python\" src/dqi/e8_fixpoint.py                   # fixpoint solve\n\"$VENV/bin/python\" src/dqi/e8_build.py                      # -> dqi_stacked.kmb\n\"$VENV/bin/python\" src/dqi/e8_verify_small.py               # small-scale exhaustive proof\n\n# ---- assemble and validate the submission archive ----\n\"$VENV/bin/python\" src/common/make_submission.py \\\n    --invsqrt invsqrt_flags.kmb --dqi dqi_stacked.kmb \\\n    --dfthcsos \u003cOFFICIAL_DFTHCSOS_DIR> --out submission.zip\n\"$VENV/bin/python\" src/common/validate_submission_format.py submission.zip\n```\n\n`make_submission.py` runs the format validator automatically after packing.\n\n### 4.4 Verifying correctness against the official verifiers\n\n```bash\n\"$VENV/bin/python\" src/common/verify_all.py            # all three, with peak RSS and wall clock\n\"$VENV/bin/python\" src/common/verify_all.py --salt N   # a specific salt\n\"$VENV/bin/python\" src/common/verify_all.py --runs 3   # cross-validate over several salts\n```\n\n**A passing independent verifier does not mean the submission is accepted.** The official metric\nperforms a whole set of *file-level* checks before running any simulation, and those checks are\nabsent from the standalone `verifiers/` tree:\n\n1. exactly one `invsqrt.km[xb]`, exactly one `dqi.km[xb]`, exactly one `dfthcsos/` directory —\n   located by **recursive** search. Note `find_one` globs the literal pattern `invsqrt.km[xb]`, so\n   renaming to `backup_invsqrt.kmb` slips through, but nesting in a subdirectory, or shipping both\n   `.kmb` and `.kmx`, rejects the entire archive.\n2. maximum qubit/bit id `\u003c 699,050` (= `2**30 // 1536`) — not checked by the standalone verifiers at all.\n3. `submission.npz` must be npy format 1.0, float dtype, little-endian, total ≤ 64 MiB — the standalone\n   verifiers accept integer arrays and big-endian.\n\n[`src/common/validate_submission_format.py`](src/common/validate_submission_format.py) implements\nthese checks using the metric's own `find_one` / `read_circuit` / `read_npz` helpers, and\n[`src/common/test_format_validator.py`](src/common/test_format_validator.py) is its negative test\nsuite (nine rejection cases) so that the validator is demonstrably not vacuous. **The validator does\nnot simulate anything** — it proves the archive reaches the verifier, nothing about correctness.\n\n### 4.5 Reading order for the methodology\n\n```\nnotes/E1_REPRODUCE.md            reproduction of the reference solution, exact cost table\nnotes/E2_OPTIMIZATION_FRONTIER.md the three cost laws, and which levers are open or closed\nnotes/E3_INVSQRT.md              invsqrt opt3: first scored improvement\nnotes/E4_DQI_QUBIT.md            invsqrt qubit trade + the dqi qubit-count analysis\nnotes/E4_SUBMISSION.md           the E4 submission record\nnotes/E5_FLAGS.md                invsqrt flags re-encoding (the 1.26480 lever)\nnotes/E6_DQI_DEVIATION.md        where the dqi residual deviation actually lives\nnotes/E7_DQI_SAFE_FREEZE.md      first dqi register freeze\nnotes/E8_DQI_CSWAP_FREEZE.md     stacked CSWAP freeze, post-mortem and honest-variance analysis\nnotes/SUBMISSIONS.md             the submission ledger\n```\n\n---\n\n## 5. Citation and license\n\nCopyright 2026 the authors. Licensed under the **Apache License, Version 2.0**; see [`LICENSE`](LICENSE)\nand [`NOTICE`](NOTICE).\n\nEverything here is a description of a computational procedure applied to synthetic benchmark\ncircuits. No measured physical quantity is claimed anywhere in this package.\n\n---\n\n## 6. 中文摘要\n\n本仓库是 Kaggle 竞赛 **「Google Quantum AI — Verifiable Quantum Circuit Compilation」** 的\n**复现包**，按竞赛规则 **§6.4（开源与领奖义务，B.5 / B.7 / C.6.b）** 公开，许可证 **Apache 2.0**。\n\n* **当前成绩：public `1.11751`，排名 `710`**（提交号 `57625941`，2026-10-25T10:07:51.693Z）。\n* 总分 = 三个赛道成本比值之积的 **立方根**。最终分解：\n  * `invsqrt` 比值 **1.264800755**（`Q 260→231`、`T 7,735→6,852`，做法是把 `flags` 的\n    10 位一元温度计换成紧凑二元 `s`，在真正读它的两条控制路径里按需展开）；\n  * `dqi` 比值 **1.103410**（官方带盐样点下；离线无盐为 1.108478，做法是两轮寄存器冻结）；\n  * `dfthcsos` 比值 **1.000000**（刻意不做，方向已探明但收益不足）。\n* **提交谱系**：`57596361`→1.00000（复现参考解）· `57612302`→1.04644 · `57617295`→1.04905 ·\n  `57618221`→1.08145 · `57623058`→1.09489 · **`57625941`→1.11751**。\n* **诚实边界**：`dqi` 的 `R` 因子含约 ±0.46 % 的「盐彩票」波动，因此实测 `1.11751` 比无盐预测\n  `1.11922` 低 0.00171；对带盐模型的残差是 −0.00000（五位小数逐位吻合）。详见 §3。\n* `notes/` 下的方法论报告为**中文**，`src/` 下的构造脚本为原样保留的施工代码（仅做了个人绝对路径的\n  脱敏）。本仓库不含任何竞赛数据、提交二进制、凭据或第三方素材。", "t": "2026-12-14T07:26:06.369+00:00", "version": "9c1c1d50"}}, "changes": [], "teams": {"17194714": {"name": "any-context", "github": "zjukop3", "proof": "https://github.com/any-context/kaggle-google-quantum-ai/blob/b4c5cfab6c0ea2ac0dec74a90a738bb9ec2f0a3b/notes/REPO_PUBLISHED.md"}}, "leaderboard": {"checked": "2026-12-14", "source": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "entries": [{"rank": 1, "name": "Entangled Team", "score": "35.60678", "submissions": 142, "lastText": "2d"}, {"rank": 2, "name": "Z³C¹oherence", "score": "35.57575", "submissions": 70, "lastText": "2h"}, {"rank": 3, "name": "Cat with 2 Qubits", "score": "35.03188", "submissions": 203, "lastText": "2h"}, {"rank": 4, "name": "Strusia", "score": "34.50487", "submissions": 63, "lastText": "2d"}, {"rank": 5, "name": "Remielle Dan", "score": "34.25719", "submissions": 24, "lastText": "11h"}, {"rank": 6, "name": "codebeforework", "score": "34.17929", "submissions": 121, "lastText": "1d"}, {"rank": 7, "name": "Quinn Gao", "score": "34.16873", "submissions": 7, "lastText": "3d"}, {"rank": 8, "name": "Md Boktiar Mahbub Murad", "score": "34.16254", "submissions": 33, "lastText": "6d"}, {"rank": 9, "name": "Yicheng Guang & Taiseiu", "score": "34.14143", "submissions": 130, "lastText": "2h"}, {"rank": 10, "name": "ThemBones", "score": "34.13977", "submissions": 66, "lastText": "5h"}, {"rank": 11, "name": "Jongwon", "score": "34.11639", "submissions": 64, "lastText": "5d"}, {"rank": 12, "name": "David Pilný", "score": "34.10532", "submissions": 122, "lastText": "2d"}, {"rank": 13, "name": "SuperPosition", "score": "34.10444", "submissions": 14, "lastText": "6d"}, {"rank": 14, "name": "Yuqi_Jiang_PSU", "score": "34.10019", "submissions": 56, "lastText": "4d"}, {"rank": 15, "name": "Christoffer Thimsen", "score": "34.02934", "submissions": 35, "lastText": "1d"}, {"rank": 16, "name": "BTNY", "score": "34.00131", "submissions": 9, "lastText": "10h"}, {"rank": 17, "name": "NeuralCodeGolf Revenger", "score": "33.99050", "submissions": 65, "lastText": "18h"}, {"rank": 18, "name": "statsjake", "score": "33.88599", "submissions": 23, "lastText": "10h"}, {"rank": 19, "name": "Unlimited Possibility", "score": "33.88071", "submissions": 89, "lastText": "20h"}, {"rank": 20, "name": "Quantum Leap", "score": "33.85169", "submissions": 154, "lastText": "14h"}]}, "activity": {"name:Entangled Team": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Entangled Team", "score": "35.60678", "rank": 1, "submissions": 142, "lastText": "2d"}}], "name:Z³C¹oherence": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Z³C¹oherence", "score": "35.57575", "rank": 2, "submissions": 70, "lastText": "2h"}}], "name:Cat with 2 Qubits": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Cat with 2 Qubits", "score": "35.03188", "rank": 3, "submissions": 203, "lastText": "2h"}}], "name:Strusia": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Strusia", "score": "34.50487", "rank": 4, "submissions": 63, "lastText": "2d"}}], "name:Remielle Dan": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Remielle Dan", "score": "34.25719", "rank": 5, "submissions": 24, "lastText": "11h"}}], "name:codebeforework": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "codebeforework", "score": "34.17929", "rank": 6, "submissions": 121, "lastText": "1d"}}], "name:Quinn Gao": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Quinn Gao", "score": "34.16873", "rank": 7, "submissions": 7, "lastText": "3d"}}], "name:Md Boktiar Mahbub Murad": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Md Boktiar Mahbub Murad", "score": "34.16254", "rank": 8, "submissions": 33, "lastText": "6d"}}], "name:Yicheng Guang & Taiseiu": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Yicheng Guang & Taiseiu", "score": "34.14143", "rank": 9, "submissions": 130, "lastText": "2h"}}], "name:ThemBones": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "ThemBones", "score": "34.13977", "rank": 10, "submissions": 66, "lastText": "5h"}}], "name:Jongwon": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Jongwon", "score": "34.11639", "rank": 11, "submissions": 64, "lastText": "5d"}}], "name:David Pilný": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "David Pilný", "score": "34.10532", "rank": 12, "submissions": 122, "lastText": "2d"}}], "name:SuperPosition": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "SuperPosition", "score": "34.10444", "rank": 13, "submissions": 14, "lastText": "6d"}}], "name:Yuqi_Jiang_PSU": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Yuqi_Jiang_PSU", "score": "34.10019", "rank": 14, "submissions": 56, "lastText": "4d"}}], "name:Christoffer Thimsen": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Christoffer Thimsen", "score": "34.02934", "rank": 15, "submissions": 35, "lastText": "1d"}}], "name:BTNY": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "BTNY", "score": "34.00131", "rank": 16, "submissions": 9, "lastText": "10h"}}], "name:NeuralCodeGolf Revenger": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "NeuralCodeGolf Revenger", "score": "33.99050", "rank": 17, "submissions": 65, "lastText": "18h"}}], "name:statsjake": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "statsjake", "score": "33.88599", "rank": 18, "submissions": 23, "lastText": "10h"}}], "name:Unlimited Possibility": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Unlimited Possibility", "score": "33.88071", "rank": 19, "submissions": 89, "lastText": "20h"}}], "name:Quantum Leap": [{"at": "2026-12-14", "lastSeen": "2026-12-14", "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard?tab=public", "facts": {"name": "Quantum Leap", "score": "33.85169", "rank": 20, "submissions": 154, "lastText": "14h"}}]}};
+const polyPoints = (pts) => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+/** Step path: hold each value until the next point (scores change only on submission). */
+function stepPoints(pts) {
+  const out = [];
+  for (const p of pts) {
+    if (out.length) out.push([p[0], out[out.length - 1][1]]);
+    out.push(p);
+  }
+  return out;
+}
+
+const $=s=>document.querySelector(s)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(url,label,primary=false)=>/^https:\/\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noreferrer" class="${primary?'primary':''}">${esc(label)} ↗</a>`:''
+const stamp=t=>new Date(Date.parse(t)+32400000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','.')
+const profileUrl=username=>'https://www.kaggle.com/'+encodeURIComponent(username)
+const team=$('#team'),tag=$('#tag'),query=$('#query'),modal=$('dialog')
+const rows=db.rows.sort((a,b)=>Date.parse(a.t)-Date.parse(b.t))
+const previous=new Map()
+for(const r of rows){
+  r.name=db.teams[r.team].name
+  r.prev=previous.get(r.team)
+  r.to=Math.round(Number(r.score)*100000)
+  r.from=r.prev?.to
+  r.gain=r.from==null?null:r.to-r.from
+  previous.set(r.team,r)
+}
+const fmt=n=>(n/100000).toFixed(5)
+const gain=r=>r.gain==null?'<small>첫 기록</small>':`<span class="gain ${r.gain<0?'neg':r.gain===0?'neutral':''}">${r.gain>0?'+':''}${fmt(r.gain)}</span>`
+const score=r=>`<div class="num"><span>${r.prev?.score||'—'}</span><i>→</i><b>${r.score}</b></div>`
+const pill=r=>`<span class="tag ${r.tag==='invsqrt'?'invsqrt':r.tag==='dqi'?'':'muted'}">${esc(r.tag)}</span>`
+const rank=r=>r?.rank?r.rank+'위':'—'
+const opt=(key,label)=>new Option(label,key)
+team.add(opt('','전체 팀'))
+for(const [id,v] of Object.entries(db.teams)) team.add(opt(id,v.name))
+tag.add(opt('','전체 기법'))
+for(const val of new Set(rows.map(r=>r.tag).reverse())) tag.add(opt(val,val))
+$('#status').textContent='공개 기록 '+rows.length+'건 · '+Object.keys(db.teams).length+'팀'
+$('#scores').innerHTML+=' <em>'+rows.length+'</em>'
+$('#docs').innerHTML+=' <em>'+db.changes.length+'</em>'
+function plot(){
+  const list=rows.filter(r=>r.team===(team.value||'17194714'))
+  const r=list.at(-1), box=$('#plot')
+  if(!r || !box.clientWidth)return
+  $('#metric').innerHTML=`<b>${esc(r.name)}</b> <small>최근 공개 점수</small><strong>${r.score}</strong>${gain(r)} <small>${r.prev?'직전 대비 · ':''}${rank(r)}</small>`
+  const w=box.clientWidth,h=window.innerWidth<=780?135:158,low=Math.min(...list.map(r=>r.to)),hi=Math.max(...list.map(r=>r.to))
+  const gap=Math.max(1,Math.ceil((hi-low)/300)*100)
+  const y=n=>h-30-(n-low)/(3*gap)*(h-46)
+  const pts=list.map((r,i)=>[48+(w-69)*(list.length===1?0.5:i/(list.length-1)),y(r.to)])
+  const path=polyPoints(stepPoints(pts))
+  const grid=Array.from({length:4},(_,i)=>{const n=low+gap*i,v=y(n);return `<text x="0" y="${v+4}">${(n/100000).toFixed(3)}</text><path d="M46 ${v} H${w-10}" stroke="#dce5e8" stroke-dasharray="3 4"/>`}).join('')
+  box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-label="팀별 제출 순서에 따른 점수 추이">
+  <defs><linearGradient id="mint" x2="0" y2="1"><stop stop-color="#16b498" stop-opacity=".23"/><stop offset="1" stop-color="#16b498" stop-opacity=".02"/></linearGradient></defs>
+  ${grid}<polygon points="${pts[0][0]},${h-30} ${path} ${pts.at(-1)[0]},${h-30}" fill="url(#mint)"/>
+  <polyline points="${path}" fill="none" stroke="#029883" stroke-width="2.6" stroke-linejoin="round"/>
+  ${pts.map(([x,v],i)=>`<g role="button" tabindex="0" data-id="${list[i].id}" aria-label="${i+1}차 ${list[i].score}"><title>${stamp(list[i].t)} · ${list[i].score}</title>
+  ${i%Math.max(1,Math.ceil(list.length*40/(w-60)))===0?`<text x="${x}" y="${h-6}" text-anchor="middle">${i+1}차</text>`:''}
+  <circle cx="${x}" cy="${v}" r="12" fill="${i===list.length-1?'#02988323':'transparent'}"/><circle cx="${x}" cy="${v}" r="4.5" fill="white" stroke="#029883" stroke-width="2.5"/></g>`).join('')}</svg>`
+}
+function feed(){
+  const q=query.value.trim().toLowerCase()
+  const filtered=rows.filter(r=>(!team.value||r.team===team.value)&&(!tag.value||r.tag===tag.value)&&
+    [r.name,r.team,r.tag,r.ko,r.content,r.desc||''].join(' ').toLowerCase().includes(q)).reverse()
+  $('#count').textContent=filtered.length+'건 · 최신순'
+  $('#feed').innerHTML=`<section><div class="row head"><span>날짜 ↓</span><span>팀</span><span>이전 점수 → 새 점수</span><span>증감</span><span>순위</span><span>변경 기법</span></div>`+
+    (filtered.map(r=>`<button class="row" data-id="${r.id}"><time>${stamp(r.t).slice(0,10)} <small>${stamp(r.t).slice(11)}</small></time><span class="who">${esc(r.name)}</span>${score(r)}${gain(r)}<span class="rank">${rank(r)}</span><span class="method">${r.tag==='미확인'?'':pill(r)}${esc(r.ko)}</span><span class="arrow">›</span></button>`).join('')||'<div class="empty">조건에 맞는 기록이 없습니다.</div>')+'</section>'
+}
+function docs(){
+  $('#feed').innerHTML='<section class="docs"><h3>변경 이력</h3>'+
+    (db.changes.map(d=>`<details><summary>${esc(d.title)} · ${esc(d.summary)}<small>${stamp(d.prev)} → ${stamp(d.t)} KST</small></summary>
+    ${d.chunks.map(c=>`이전 문구<pre class="before">${esc(c.before||'없음')}</pre>새 문구<pre class="after">${esc(c.after||'없음')}</pre>`).join('')}
+    <div class="links">${link(d.oldUrl,'이전 출처 '+d.oldVersion)}${link(d.url,'새 출처 '+d.version)}</div></details>`).join('')||'<p>처음 저장한 문서와 비교해 확인된 변경이 없습니다.</p>')+
+    '</section><section class="docs"><h3>최근 확인본</h3>'+Object.values(db.docs).map(d=>`<details><summary>${esc(d.title)}<small>${stamp(d.t)} KST · ${esc(d.version)}</small></summary>${link(d.url,'원문')}<pre>${esc(d.body)}</pre></details>`).join('')+
+    ['description','evaluation'].map((k,i)=>db.docs[k]?'':`<p>${['대회 설명','평가 방식'][i]} · Kaggle 수집 전</p>`).join('')+
+    (Object.keys(db.docs).some(k=>k.startsWith('nb:'))?'':'<p>공개 노트북 · 등록된 문서 없음</p>')+'</section>'
+}
+function detail(r){
+  const p=db.teams[r.team]
+  $('article').innerHTML=`<small>${stamp(r.t)} KST · ${r.observed?'리더보드 관측':'제출 #'+r.id}</small>
+  <h2>${esc(r.name)} · ${pill(r)}</h2><div class="pair">${score(r)}${gain(r)}</div>
+  <p>당시 순위　${rank(r.prev)} → ${rank(r)}</p>
+  <div class="links">${link(r.url,r.observed?'공개 리더보드':'원본 제출 기록',true)}${link(r.code,'공개 코드')}${link(r.note,r.report+' 보고서')}</div>
+  <h3>변경 내용</h3><p>${esc(r.ko)}</p>
+  ${r.id==='57618221'?'<p>입력 앞부분의 0 쌍 개수 s를 10개의 플래그 대신 4비트 이진수로 표현했습니다. 이 회로는 큐비트 231개와 Toffoli 게이트 6,852개를 사용합니다.</p>':''}
+  ${r.desc?`<h3>제출 설명 원문</h3><div class="box">${esc(r.desc)}</div>${link(r.note+'?plain=1#L'+(r.report==='E5'?382:21),'보고서의 description 항목')}`:''}
+  ${r.content?`<h3>공개 제출 원장 원문</h3><div class="box">${esc(r.content)}</div>`:''}
+  ${!r.desc?'<small>별도 제출 설명 원문은 확인되지 않았습니다.</small>':''}
+  <h3>참가자 및 출처</h3><p>Kaggle 팀 ID ${r.team}${r.team==='17194714'?' · any-context는 저장소 소유자 표시명입니다.':''}</p>
+  <div class="links">${p.github?link('https://github.com/'+p.github,'GitHub · '+p.github):''}${link(p.proof,'공개 기록')}${p.kaggle?link(profileUrl(p.kaggle),'Kaggle 프로필'):''}${link(r.commit,'자료 공개 커밋')}${link(r.proof,'작성자 근거')}</div>
+  ${r.commit?'<p><small>커밋은 재현 자료를 공개한 시점입니다. 실제 제출 당시의 커밋은 미확인입니다.</small></p>':''}
+  ${['노트북 버전','토론 글','인용 논문'].map((title,i)=>{const url=r[['notebook','discussion','paper'][i]];return url?link(url,title)+' ':''}).join('')}
+  <small>${[!p.kaggle&&'Kaggle 개인 프로필',!r.notebook&&'노트북 버전',!r.discussion&&'토론 글',!r.paper&&'인용 논문'].filter(Boolean).join(' · ')} 연결 미확인</small>`
+  if(!modal.open)modal.showModal()
+  modal.scrollTop=0
+}
+const benchmarks = {
+  invsqrt: {name:'수치 연산', task:'역제곱근', about:'입력값의 역제곱근을 구현하는 회로에서 큐비트와 게이트 비용을 줄입니다.'},
+  dqi: {name:'조합 최적화', task:'DQI 디코더', about:'최적화 알고리즘 DQI의 복호화 회로에서 큐비트 수, 게이트 비용, 반복 횟수를 함께 줄입니다.'},
+  dfthcsos: {name:'양자화학', task:'전자구조 시뮬레이션', about:'분자 전자구조 계산에 쓰이는 분해 방식과 회전각 준비 회로를 최적화합니다.'}
+}
+let caseTeam = rows[0]?.team
+let activeCase = 'invsqrt'
+function showCases() {
+  const records = rows.filter(r => r.team === caseTeam)
+  const measured = records.filter(r => r.breakdown).at(-1)
+  const ratios = measured?.breakdown.ratios || {}
+  const keys = Object.keys(benchmarks)
+  const complete = keys.every(k => Number.isFinite(ratios[k]) && ratios[k] > 0)
+  const max = complete ? Math.max(...keys.map(k => ratios[k])) : 0
+  const leaders = keys.filter(k => ratios[k] === max)
+  const lead = leaders.map(k => benchmarks[k].name).join(' · ')
+  let headline = '과제별 비교 자료를 기다리고 있어요'
+  if (complete) headline = max > 1 ? lead + '에서 기준 대비 개선 배수가 가장 큽니다' : '세 과제에서 기준 비용을 밑도는 개선은 아직 없습니다'
+  const selected = benchmarks[activeCase]
+  const relevant = records.filter(r => r.tag === activeCase && (r.note || r.proof))
+  const ratio = ratios[activeCase]
+  const source = measured ? link(measured.breakdown.source,'작성자의 과제별 비용표') : ''
+  const reduction = Number.isFinite(ratio) && ratio > 0 ? (1 - 1 / ratio) * 100 : null
+  const finding = reduction === null ? '과제별 비용 미확인' : reduction === 0 ? '제출 비용이 기준 회로와 같습니다.' :
+      '기준 회로 대비 비용이 '+Math.abs(reduction).toFixed(1)+'% '+(reduction > 0 ? '줄었습니다.' : '늘었습니다.')
+  const cards = keys.map(key => {
+    const b = benchmarks[key], value = ratios[key]
+    return `<button type="button" class="case-card" data-case="${key}" aria-pressed="${key === activeCase}">
+      <small>${key}</small><h3>${b.name}</h3><span>${b.task}</span>
+      <strong>${value == null ? '미확인' : value.toFixed(3)+'×'}</strong></button>`
+  }).join('')
+  $('#analysis').innerHTML = `<div class="case-tools"><label for="case-team">분석할 팀</label><select id="case-team">${Object.entries(db.teams).map(([id,t]) =>
+    `<option value="${esc(id)}" ${id===caseTeam?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
+    <section class="case-summary"><small>${esc(db.teams[caseTeam]?.name || '')} · 팀 내 비교</small><h2>${headline}</h2>
+    <p>${measured ? stamp(measured.t)+' KST 제출 #'+esc(measured.id)+' 기준 · 작성자 공개 수치' : '종합 점수로 개별 과제의 성과를 역산할 수 없습니다.'}</p></section>
+    <div class="case-cards" aria-label="분야별 비용 개선 배수">${cards}</div>
+    <p class="case-caption">개선 배수 = 기준 회로 비용 ÷ 제출 회로 비용. 1배가 기준이며 값이 클수록 비용을 더 줄였습니다.</p>
+    <section class="case-detail"><small>${activeCase}</small><h2>${selected.name} · ${selected.task}</h2><p>${selected.about}</p>
+    <div class="case-result"><b>${finding}</b> ${source}</div>
+    <h3>기법이 확인된 제출 ${relevant.length}건</h3>
+    ${relevant.length ? '<p class="case-caption">각 행은 해당 제출 시점의 종합 점수 증감입니다.</p>' :
+    '<p class="case-caption">이 분야의 변경 기법을 연결한 공개 제출 기록이 없습니다.</p>'}
+    ${relevant.reverse().map(r => `<button class="case-record" data-id="${esc(r.id)}"><time>${stamp(r.t)}</time><span>${esc(r.ko)}</span>${gain(r)}<span aria-hidden="true">›</span></button>`).join('')}
+    </section>`
+  $('#case-team').onchange = e => {caseTeam = e.target.value; showCases()}
+  for (const card of document.querySelectorAll('[data-case]')) card.onclick = () => {
+    activeCase = card.dataset.case
+    showCases()
+    document.querySelector('[data-case="'+activeCase+'"]').focus({preventScroll:true})
+  }
+}
+
+const standingsModes = {overall:'종합', invsqrt:'수치 연산', dqi:'조합 최적화', dfthcsos:'양자화학'}
+let boardMode = 'overall'
+let boardPage = 0
+const pageSize = 10
+const publicSnapshot = db.leaderboard || {entries:[], checked:'', source:''}
+
+function benchmarkStandings(key) {
+  const latest = new Map()
+  for (const record of rows) {
+    if (record.breakdown?.ratios[key] > 0) latest.set(record.team, record)
+  }
+  const listed = Array.from(latest.values(), record => ({
+    team:record.team, name:record.name, ratio:record.breakdown.ratios[key], date:stamp(record.t).slice(0,10)
+  })).sort((a,b) => b.ratio - a.ratio || a.name.localeCompare(b.name))
+  let rank = 0
+  return listed.map((item,i) => {
+    if (!i || listed[i-1].ratio !== item.ratio) rank = i + 1
+    return {...item,rank}
+  })
+}
+
+function openBoard(mode) {
+  const nextMode = Object.hasOwn(standingsModes,mode) ? mode : 'overall'
+  if (boardMode !== nextMode) {
+    boardPage = 0
+    $('#board-search').value = ''
+  }
+  boardMode = nextMode
+  $('.board-modes').innerHTML = Object.entries(standingsModes).map(([id,name]) =>
+    `<a href="#leaders/${id}" aria-current="${id===boardMode?'page':'false'}">${name}</a>`).join('')
+  renderBoard()
+}
+
+function renderBoard() {
+  const overall = boardMode === 'overall'
+  const entries = overall ? publicSnapshot.entries : benchmarkStandings(boardMode)
+  const q = $('#board-search').value.trim().toLocaleLowerCase()
+  const filtered = entries.filter(e => e.name.toLocaleLowerCase().includes(q))
+  const pages = Math.max(1,Math.ceil(filtered.length/pageSize))
+  boardPage = Math.min(boardPage,pages-1)
+  $('#board-title').textContent = overall ? '공개 종합 순위' : standingsModes[boardMode]+' · 비용 개선 순위'
+  $('#board-meta').innerHTML = overall ?
+    `Kaggle 공개 순위표 발췌 · 자료 확인 ${esc(publicSnapshot.checked)} · ${link(publicSnapshot.source,'공식 순위표')}` :
+    '공개 비용표가 있는 '+entries.length+'팀 기준 · 기준 비용 ÷ 제출 비용'
+  $('#board thead').innerHTML = '<tr><th>순위</th><th>팀</th><th>'+(overall?'공개 점수':'개선 배수')+'</th><th>'+(overall?'제출 수':'제출일')+'</th>'+(overall?'<th>마지막 제출</th>':'')+'</tr>'
+  $('#board tbody').innerHTML = filtered.slice(boardPage*pageSize,(boardPage+1)*pageSize).map(entry => {
+    const name = esc(entry.name)
+    const label = overall ? `<a href="#logs/${encodeURIComponent(entry.team || 'name:'+entry.name)}">${name}</a>` : entry.team && db.teams[entry.team] ?
+      `<button data-analysis-team="${esc(entry.team)}" title="과제 분석 열기">${name} ↗</button>` : name
+    return `<tr><td><span class="position pos-${entry.rank}">${entry.rank}</span></td><td>${label}</td>
+      <td>${overall ? esc(entry.score) : entry.ratio.toFixed(3)+'×'}</td><td>${overall ? esc(entry.submissions ?? '—') : entry.date}</td>${overall?`<td>${esc(entry.lastSubmitted ? logTime(entry.lastSubmitted) : entry.lastText ? relativeLast(entry.lastText)+' (사본)' : '미확인')}</td>`:''}</tr>`
+  }).join('') || '<tr><td colspan="5" class="empty">조건에 맞는 팀이 없습니다.</td></tr>'
+  $('#board-count').textContent = filtered.length+'팀'
+  $('#page-num').textContent = (boardPage+1)+' / '+pages
+  $('#prev-page').disabled = boardPage === 0
+  $('#next-page').disabled = boardPage+1 === pages
+}
+$('#leaders').onclick = () => location.hash = 'leaders'
+$('#board-search').oninput = () => {boardPage=0; renderBoard()}
+$('#prev-page').onclick = () => {boardPage--; renderBoard()}
+$('#next-page').onclick = () => {boardPage++; renderBoard()}
+$('#board tbody').onclick = event => {
+  const button = event.target.closest('[data-analysis-team]')
+  if (!button) return
+  caseTeam = button.dataset.analysisTeam
+  if (boardMode !== 'overall') activeCase = boardMode
+  location.hash = 'cases'
+}
+
+const activityLabels = {rank:'순위',score:'공개 점수',submissions:'누적 제출 수',name:'팀 이름',
+  lastSubmitted:'마지막 제출',boardSubmitted:'순위표 반영 제출',lastText:'사본의 Last'}
+function logTime(value) {
+  if (!value) return '미확인'
+  return value.length === 10 ? value+' (날짜만 공개)' : new Date(Date.parse(value)+32400000).toISOString().slice(0,19).replace('T',' ')+' KST'
+}
+function relativeLast(text) {
+  const match = /^(\d+)([hd])$/.exec(text || '')
+  return match ? match[1]+(match[2]==='h'?'시간':'일')+' 전' : text
+}
+function activityValue(key,value) {
+  if (key === 'lastSubmitted' || key === 'boardSubmitted') return logTime(value)
+  if (key === 'lastText') return relativeLast(value)+' (사본 기준)'
+  return value
+}
+function showActivity() {
+  const observations = db.activity || {}
+  const teams = new Map(Object.entries(db.teams).map(([id,t]) => [id,t.name]))
+  for (const [key,events] of Object.entries(observations)) teams.set(key,events.at(-1).facts.name)
+  const key = decodeURIComponent(location.hash.split('/').slice(1).join('/')) || teams.keys().next().value
+  const history = observations[key] || []
+  const events = []
+  const known = new Set()
+  const submissions = []
+  for (const r of rows.filter(r=>r.team===key && !r.observed)) {
+    known.add(r.id)
+    submissions.push(r.t)
+    events.push({at:r.t,type:'공개 제출',body:`#${esc(r.id)} · 공개 점수 ${esc(r.score)} · ${esc(r.ko)}`,
+      more:`<a href="#record/${encodeURIComponent(r.id)}">제출 상세 ↗</a> · ${link(r.url,'공개 원장')}`})
+  }
+  for (const s of Object.values(db.publicSubmissions?.[key] || {})) {
+    if (known.has(s.id)) continue
+    submissions.push(s.at)
+    events.push({at:s.at,type:'Kaggle 공개 제출',body:`#${esc(s.id)} · 공개 점수 ${esc(s.score ?? '미확인')}`,
+      more:`최초 관측 ${esc(logTime(s.seen))} · ${link(s.url,'공개 순위표')}`})
+  }
+  const previous = {}
+  for (const event of history) {
+    const f = event.facts
+    const changes = Object.keys(activityLabels).filter(k=>f[k]!=null && f[k]!==previous[k]).map(k=>
+      esc(activityLabels[k])+' '+(previous[k]==null?'':esc(activityValue(k,previous[k]))+' → ')+esc(activityValue(k,f[k])))
+    if (f.boardSubmitted) submissions.push(f.boardSubmitted)
+    if (f.lastSubmitted) submissions.push(f.lastSubmitted)
+    events.push({at:event.at,type:'순위표 관측',body:changes.join(' · ') || '공개 항목 확인',
+      more:'최근 확인 '+esc(logTime(event.lastSeen))+' · '+link(event.url,'순위표 출처')})
+    Object.assign(previous,f)
+  }
+  const last = submissions.sort((a,b)=>Date.parse(b)-Date.parse(a))[0]
+  const latest = history.at(-1)?.facts
+  const summary = last ? '최근 확인된 공개 제출 · '+logTime(last) : '공개 제출 시각 미확인'
+  const relative = latest?.lastText ? '순위표 사본의 Last · '+relativeLast(latest.lastText)+' (사본 기준)' : ''
+  $('#logs-panel').innerHTML = `<div class="case-tools"><label for="log-team">팀 활동</label><select id="log-team">${[...teams].map(([id,name])=>
+    `<option value="${esc(id)}" ${id===key?'selected':''}>${esc(name)}</option>`).join('')}</select></div>
+    <section class="case-summary"><small>${esc(teams.get(key) || '미확인 팀')}</small><h2>${esc(summary)}</h2>
+    <p>${esc(relative)}</p></section><section class="docs log-list"><h3>활동 로그 · ${events.length}건</h3>
+    ${events.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).map(e=>`<div><small>${esc(logTime(e.at))} · ${esc(e.type)}</small>
+    <p>${e.body}</p><small>${e.more}</small></div>`).join('') || '<p>공개된 기록이 없습니다.</p>'}</section>`
+  $('#log-team').onchange = e => location.hash='logs/'+encodeURIComponent(e.target.value)
+}
+
+function route(){
+  const hash = location.hash
+  const board = !hash || hash === '#leaders' || hash.startsWith('#leaders/')
+  const analysis = hash === '#cases' || hash.startsWith('#cases/record/')
+  const logs = hash === '#logs' || hash.startsWith('#logs/')
+  $('#logs-panel').hidden = !logs
+  $('#logs').classList.toggle('active',logs)
+  const changes = hash === '#changes'
+  $('#scores').classList.toggle('active',!logs && !board && !analysis && !changes)
+  $('#docs').classList.toggle('active',changes)
+  $('#cases').classList.toggle('active',analysis)
+  $('#board').hidden = !board
+  document.body.classList.toggle('ranking-view',board)
+  $('#leaders').classList.toggle('active',board)
+  $('#analysis').hidden = !analysis
+  $('#hero').hidden = logs || board || analysis || changes
+  $('#filters').hidden = logs || board || changes || analysis
+  $('#feed').hidden = logs || board || analysis
+  $('h1').textContent = logs ? '팀 활동 로그' : board ? '퀀텀 리더보드' : analysis ? '팀별 과제 분석' : changes ? '설명 변경 이력' : '점수 변동 추적'
+  if(logs) showActivity()
+  else if(board) openBoard(hash.split('/')[1])
+  else if(analysis) showCases()
+  else if(changes) docs()
+  else feed()
+  const row=rows.find(r=>hash===(analysis?'#cases/record/':'#record/')+r.id)
+  if(row) detail(row)
+  else if(modal.open) modal.close()
+}
+$('#logs').onclick=()=>location.hash='logs'
+$('#cases').onclick=()=>location.hash='cases'
+$('#scores').onclick=()=>location.hash='scores'
+$('#docs').onclick=()=>location.hash='changes'
+modal.onclose=()=>{if(location.hash.includes('/record/') || location.hash.startsWith('#record/'))history.replaceState(null,'',location.hash.startsWith('#cases/')?'#cases':'#scores')}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+document.onclick=e=>{const r=e.target.closest('[data-id]');if(r)location.hash=(r.closest('#analysis')?'cases/record/':'record/')+r.dataset.id}
+document.onkeydown=e=>{if(e.target.matches('g[role]')&&['Enter',' '].includes(e.key)){e.preventDefault();location.hash='record/'+e.target.dataset.id}}
+team.onchange=()=>{plot();feed()}
+tag.onchange=query.oninput=feed
+window.onhashchange=route
+new ResizeObserver(plot).observe($('#plot'))
+route()
+</script></html>
