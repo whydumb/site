@@ -1,0 +1,32 @@
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172638;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;--green:#007c6e;--line:#e3e8ed;--gray:#647285}
+header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1150px,92%);margin:auto}nav,nav strong,.intro,#hero,#tabs,#filters,label,.row,.links,.pair{display:flex;align-items:center}nav{height:68px;gap:18px}nav strong{font:750 23px Arial;letter-spacing:-1px;gap:7px}.divider{height:20px;border-left:1px solid #d9dfe6}.brand{font:600 14px Arial;letter-spacing:0;color:#475465}a{text-decoration:none;color:var(--green)}a:hover{text-decoration:underline}.out{margin-left:auto;color:#364558;font-size:13px;font-weight:600}
+.intro{justify-content:space-between;margin:30px 0 21px;color:var(--gray);align-items:end;letter-spacing:0}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1.3px;color:#132235;margin-bottom:2px}#status,#count,footer,small{font-size:12px;color:var(--gray)}
+section,.panel{background:white;border:1px solid #dde4e9;border-radius:15px;box-shadow:0 2px 4px #1c344505;overflow:hidden}
+button,input,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none}button{padding:0}#tabs{gap:25px;margin-top:22px;border-bottom:1px solid #dce3e8}#tabs a{padding:10px 1px 13px;color:var(--gray);font-weight:650;font-size:16px;border-bottom:3px solid transparent}#tabs a[aria-current=page]{color:var(--green);border-color:currentColor}em{font:600 12px Arial;background:#e9edf1;color:#556275;border-radius:6px;padding:3px 7px;margin-left:6px}.active em,.gain{background:#e1f6ed;color:#007958}
+#filters{gap:9px;margin:18px 0 14px}label,select,.links a{background:white;border:1px solid #dce2e8;border-radius:8px;padding:8px 12px;height:38px;font-size:13px}label{gap:8px;color:var(--gray)}input{cursor:text;outline:none;width:190px;color:#152434}label:focus-within{border-color:var(--green)}select{min-width:120px}#count{margin-left:auto}#filters[hidden]{display:none}
+h2{font-size:21px;margin:6px 0 13px}h3{font-size:14px;margin:20px 0 6px}p{white-space:pre-wrap;overflow-wrap:anywhere}.pair{gap:10px;flex-wrap:wrap}.pair .num{font-size:24px}.box,pre{background:#f5f7fa;border-radius:9px;padding:14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 monospace}.links{gap:7px;flex-wrap:wrap;margin:10px 0}.links a{height:auto;font-weight:600}.primary{background:var(--green)!important;color:white}.empty{padding:30px;text-align:center;color:var(--gray)}.docs{margin-top:16px;padding:20px}.docs summary{cursor:pointer;padding:10px 0;font-weight:600}.docs details+details{border-top:1px solid var(--line)}.docs small{display:block;font-weight:400}.docs h3{margin-top:0}.before{background:#fff0ef}.after{background:#e9f9f2}
+.case-summary{padding:22px 25px;background:#e8f4ef;border-color:#c7e1d5}
+.case-summary small{color:#356458;font:600 12px/1.6 "IBM Plex Mono",monospace}
+.case-summary h2{margin:6px 0;font-size:clamp(18px,2vw,23px);letter-spacing:-.04em}
+.case-summary p,.case-caption{color:#526471;font-size:13px}
+.ranking-view{background:#ecf1f3}
+.ranking-view header{background:#102a31;border-color:#214149}
+.ranking-view nav strong,.ranking-view .out{color:#ecfff9}.ranking-view .brand{color:#b1c7cb}
+.ranking-view nav svg{stroke:#6ee5bd}.ranking-view nav svg circle{fill:#6ee5bd}
+.ranking-view .intro{position:relative;overflow:hidden;align-items:center;margin:22px 0 0;padding:35px clamp(18px,4vw,48px);min-height:145px;border-radius:14px;color:#add4ce;background:linear-gradient(100deg,#14343a 36%,transparent),repeating-linear-gradient(90deg,transparent 0 28px,#60b6a52b 29px 30px),repeating-linear-gradient(0deg,transparent 0 28px,#60b6a52b 29px 30px),#1a4848}
+.ranking-view .intro:after{content:"";position:absolute;right:9%;width:80px;height:80px;border:2px solid #5ddcba;border-radius:19px;transform:rotate(45deg);box-shadow:0 0 0 11px #1c5554,0 0 0 12px #52b8a6,0 0 0 25px #1a4848,0 0 0 26px #42958b;pointer-events:none}
+.ranking-view .intro>div{z-index:1}.ranking-view h1{color:white;font-size:clamp(27px,4vw,43px);line-height:1.3}.ranking-view #status{display:none}
+.standings{border-radius:13px}.board-tools,.board-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px}
+.board-tools h2{margin:0 0 2px}.board-tools p,.board-bottom{font-size:12px;color:#506574}
+#board-search{border:1px solid #cdd9dc;border-radius:7px;padding:8px 12px;font-size:14px;max-width:210px}
+.standings table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.standings th,.standings td{padding:10px 22px;text-align:left;border-block-start:1px solid #e5ecee}
+.standings th{background:#f2f6f6;color:#4c6570;font-size:12px}
+.standings td:first-child,.standings th:first-child{width:80px;text-align:center}
+.standings td:nth-child(2){font-weight:650}.standings td:nth-child(n+3),.standings th:nth-child(n+3){text-align:right}
+.standings td:nth-child(3){font:600 16px/1.4 "IBM Plex Mono",monospace;color:#14564e}
+.standings td button{color:#006e65;text-align:left}.standings tbody tr:hover{background:#f6fbfa}
+.position{display:inline-block;min-width:29px;text-align:center;padding:3px;border-radius:6px;color:#405966;font:600 14px/1.4 monospace}
+.pos-1{background:#fae6ac;color:#754e07}.pos-2{background:#dce6ef;color:#3b576a}.pos-3{background:#f4dfce;color:#7a4730}
+.board-bottom{border-top:1px solid var(--line);padding-block:12px}.board-bottom button{border:1px solid var(--line);border-radius:5px;width:30px;font-size:19px}.board-bottom button:disabled{opacity:.35;cursor:default}#page-num{margin:0 12px}
+@media(max-width:650px){.ranking-view .intro{min-height:115px}.ranking-view .intro:after{right:-35px;opacity:.45}.board-tools{align-items:start;flex-direction:column;padding:15px}#board-search{width:100%;max-width:none}.board-modes{gap:4px}.board-modes a{padding:6px 9px}.standings td,.standings th{padding:9px 5px}.standings td:first-child,.standings th:first-child{width:42px}.standings td:nth-child(2){font-size:13px;overflow-wrap:anywhere}.standings td:nth-child(3){font-size:13px}.standings td:last-child{font-size:11px}.standings th:last-child,.standings td:last-child{padding-right:9px}#tabs{gap:12px}#tabs a{font-size:14px}#tabs em{margin-left:1px}}

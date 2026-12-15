@@ -1,6 +1,6 @@
 # QTrace
 
-Google Quantum AI의 Verifiable Quantum Circuit Compilation 대회를 위한 한국어 리더보드입니다. 팀별 공개 제출과 과제별 성과를 확인할 수 있습니다.
+Google Quantum AI의 Verifiable Quantum Circuit Compilation 대회를 위한 한국어 리더보드입니다. 팀별 공개 점수의 상승 시간과 관련 논문·코드·토론을 확인할 수 있습니다.
 
 사이트는 저장소 루트의 `index.html`을 사용합니다. 파일을 브라우저에서 직접 열거나, `npm ci`와 `npm run build` 후 `npm start`로 서비스할 수 있습니다.
 
@@ -15,10 +15,15 @@ Google Quantum AI의 Verifiable Quantum Circuit Compilation 대회를 위한 한
 - [any-context 공개 원장](https://github.com/any-context/kaggle-google-quantum-ai/blob/main/notes/SUBMISSIONS.md)
 - [NoETL 제출 및 설명](https://github.com/noetl/quantum/blob/c479e62981a2cbe8a7b3c6be479b118f32dc13f0/docs/wiki/Status.md)
 
-현재 배포본의 데이터는 index.html의 history-payload에 gzip과 base64로 저장되어 있습니다. 프론트엔드 수정 후 다시 조립하려면 아래 명령을 실행합니다.
+## 상승 시간대와 논문·자료
+
+상승 시간대 탭은 연속된 공개 점수 기록에서 상승한 경우만 집계합니다. 팀별 작성자 원장은 별도 계열로 비교합니다. 한국 시간 기준이며 날짜만 알려진 경우에는 시각 미상에 포함합니다. 순위표 관측 시각은 공개 점수를 확인한 시각입니다. 행을 펼치면 해당 팀의 자료와 기록 전후 3일의 자료를 확인할 수 있습니다. 시간상 근접성이 실제 사용을 입증하지는 않습니다.
+
+배포 사이트에서는 탭이 보일 때 5분 간격으로 /api/live를 조회합니다. 서버는 Kaggle 공개 순위표와 최신 토론·노트북, arXiv 관련 검색, GitHub 대회 저장소 검색 결과를 받아 최대 4분간 캐시합니다. 일부 출처가 실패하면 마지막 저장 자료를 사용합니다. 12월 15일 초기 자료 이후 새로 확인한 점수 변화와 자료는 해당 브라우저의 localStorage에 보관합니다. 페이지를 닫은 동안은 추가 수집을 중단합니다.
+
+index.html에는 압축한 초기 데이터와 화면이 들어 있습니다. 파일로 열면 저장된 기록을 볼 수 있습니다. research 폴더의 HTML, CSS, JS 수정 후 아래 명령으로 다시 조립합니다.
 
 ```bash
-git show 065deaf:index.html > /tmp/qtrace-base.html
-python3 -c "import base64,gzip,re,pathlib; s=pathlib.Path('index.html').read_text(); data=re.search(r'id=\"history-payload\">([^<]+)',s)[1]; pathlib.Path('/tmp/qtrace-research.json').write_bytes(gzip.decompress(base64.b64decode(data)))"
-python3 research/package.py /tmp/qtrace-base.html /tmp/qtrace-research.json index.html
+python3 research/package.py
+npm run build
 ```

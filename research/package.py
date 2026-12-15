@@ -1,16 +1,22 @@
-"""Bundle the research layer and data into the site's standalone HTML."""
-import base64,gzip
+"""Rebuild the portable QTrace page using its bundled archive or a new archive."""
+import base64
+import gzip
+import json
+import re
 from pathlib import Path
 from sys import argv
-base, data, output = map(Path,argv[1:])
-here=Path(__file__).parent
-html=base.read_text().replace('<button id="scores">점수 기록','<button id="scores">점수 변동')
-css=(here/'explorer.css').read_text()
-script=(here/'explorer.js').read_text()
-encoded=base64.b64encode(gzip.compress(data.read_bytes(),mtime=0)).decode()
-loader="""async function loadArchive(){
-const bytes=Uint8Array.from(atob(document.getElementById('history-payload').textContent),c=>c.charCodeAt(0))
-return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
-}"""
-html=html.replace('</style>',css+'</style>',1)
-output.write_text(html.replace('</script></html>','</script><script type="application/octet-stream" id="history-payload">'+encoded+'</script><script>'+loader+'\n;'+script+'</script></html>'))
+
+here = Path(__file__).parent
+output = here.parent / "index.html"
+if len(argv) > 1:
+    archive = json.loads(Path(argv[1]).read_bytes())
+    archive["seed"] = json.loads(Path(argv[2]).read_bytes())
+    data = json.dumps(archive, ensure_ascii=False, separators=(",", ":")).encode()
+    encoded = base64.b64encode(gzip.compress(data, mtime=0)).decode()
+else:
+    encoded = re.search(r'id="history-payload">([^<]+)', output.read_text())[1]
+
+html = (here / "template.html").read_text()
+css = "\n".join((here / name).read_text() for name in ["base.css", "explorer.css"])
+script = (here / "explorer.js").read_text()
+output.write_text(html.replace("/*STYLE*/", css).replace("/*ARCHIVE*/", encoded).replace("/*SCRIPT*/", script))
