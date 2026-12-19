@@ -15,6 +15,22 @@ Google Quantum AI의 Verifiable Quantum Circuit Compilation 대회를 위한 한
 - [any-context 공개 원장](https://github.com/any-context/kaggle-google-quantum-ai/blob/main/notes/SUBMISSIONS.md)
 - [NoETL 제출 및 설명](https://github.com/noetl/quantum/blob/c479e62981a2cbe8a7b3c6be479b118f32dc13f0/docs/wiki/Status.md)
 
+## 리더보드 요약
+
+리더보드 탭 위쪽은 저장된 공개 순위표에서 계산한 요약입니다. 위에서부터 다음 순서로 보여 줍니다.
+
+- 1위와 금·은·동메달 컷 점수
+- 상위권 카드와 ☆로 고른 관심 팀
+- 순위별 메달 경쟁 그래프
+- 이번 주 흐름(급상승, 하락, 꾸준한 상승, 메달권 팀의 최대 상승, 새 얼굴, 금 컷 바로 아래)
+- 점수가 몰린 구간과 동·은 컷 확대
+- 최근 변화
+- 1위·메달 컷과 관심 팀의 점수 추이
+
+메달 컷은 Kaggle의 일반 규칙을 따릅니다. 금은 상위 10팀에 참가 팀의 0.2%를 더한 순위까지, 은은 상위 5%, 동은 상위 10%입니다. 공개 순위 기준이며 최종 메달은 마감 후 비공개 순위로 정해집니다. 관심 팀은 해당 브라우저의 localStorage에만 저장합니다.
+
+구성과 계산 방식은 [arc-explainer](https://github.com/82deutschmark/arc-explainer)의 Kaggle 리더보드 페이지(MIT 라이선스)를 바탕으로 이 대회에 맞게 다시 작성했습니다. 이 대회는 공개 노트북 제출로 바닥에서 30점 넘게 뛰어오르는 팀이 많아, 최대 상승은 이미 동메달 컷 이상이던 팀만 셉니다. 라이선스 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
+
 ## 상승 시간대와 논문·자료
 
 상승 시간대 탭은 연속된 공개 점수 기록에서 상승한 경우만 집계합니다. 팀별 작성자 원장은 별도 계열로 비교합니다. 한국 시간 기준이며 날짜만 알려진 경우에는 시각 미상에 포함합니다. 순위표 관측 시각은 공개 점수를 확인한 시각입니다. 행을 펼치면 해당 팀의 자료와 기록 전후 3일의 자료를 확인할 수 있습니다. 시간상 근접성이 실제 사용을 입증하지는 않습니다.
