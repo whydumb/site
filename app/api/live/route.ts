@@ -76,12 +76,27 @@ async function repositories() {
     }));
 }
 
+// Foundations of the three subroutines in arXiv:2610.23832 that the search may miss.
+// Keep in sync with corePapers in research/explorer.js.
+const corePapers = [
+  "2610.23832", "2408.08292", "1805.12445", "1712.08254", "2105.12767", "2308.12352", "1805.03662",
+  "1812.00954", "1902.02134", "2007.14460", "2011.03494", "1905.07682", "2407.17966", "2505.15917",
+];
+const paperId = (entry: string) => entry.match(/<id>[^<]*\/abs\/([^<]+?)(v\d+)?<\/id>/)?.[1];
+
 async function papers() {
   const query = 'cat:quant-ph AND (all:"quantum circuit compilation" OR all:"decoded quantum interferometry" OR all:"verifiable quantum circuits" OR all:"double factorization" OR all:"tensor hypercontraction" OR all:"VQCC")';
-  const params = new URLSearchParams({ search_query: query, sortBy: "submittedDate", sortOrder: "descending", max_results: "50" });
-  const xml = await (await request("https://export.arxiv.org/api/query?" + params)).text();
+  const params = new URLSearchParams({ search_query: query, sortBy: "submittedDate", sortOrder: "descending", max_results: "200" });
+  const core = new URLSearchParams({ id_list: corePapers.join(","), max_results: String(corePapers.length) });
+  const [xml, extra] = await Promise.all([
+    request("https://export.arxiv.org/api/query?" + params).then(r => r.text()),
+    request("https://export.arxiv.org/api/query?" + core).then(r => r.text()).catch(() => ""),
+  ]);
   if (!xml.includes("<entry>") || xml.includes("<title>Error</title>")) throw Error("Feed unavailable");
-  return xml;
+  const seen = new Set((xml.match(/<entry>[\s\S]*?<\/entry>/g) || []).map(paperId));
+  const added = (extra.match(/<entry>[\s\S]*?<\/entry>/g) || []).filter(e => paperId(e) && !seen.has(paperId(e)));
+  // The client reads ids, titles, authors, dates and abstracts only.
+  return xml.replace("</feed>", added.join("") + "</feed>").replace(/<(link|category) [^>]*\/>/g, "");
 }
 
 export async function GET() {
