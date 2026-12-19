@@ -46,6 +46,7 @@ input:focus-visible{outline:2px solid #21866f;outline-offset:1px}
 .evidence h3{margin-top:16px}
 .material{display:grid;grid-template-columns:78px 1fr 162px;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
 .source-type{color:#42616b;font-size:13px;font-weight:650}
+.core{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;background:#e3f3f0;color:#005f56;font-size:12px;font-weight:650;white-space:nowrap}
 .material time{text-align:right;font-variant-numeric:tabular-nums}
 .material details summary{display:list-item!important;padding:4px 0!important;color:#516c78;font-size:12px}
 .material details summary:after{display:none}

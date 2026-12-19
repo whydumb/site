@@ -165,6 +165,13 @@
   let lastBoard
   let lastCheck = 0
 
+  // Keep in sync with corePapers in app/api/live/route.ts.
+  const corePapers = new Map([
+    ['2610.23832','대회 출제'],['2408.08292','DQI'],
+    ['1805.12445','1/√x·산술'],['1712.08254','1/√x·산술'],['2105.12767','1/√x·쿨롱'],['2308.12352','1/√x·쿨롱'],
+    ['1805.03662','화학·조회표'],['1812.00954','화학·조회표'],['1902.02134','화학·인수분해'],['2007.14460','화학·인수분해'],['2011.03494','화학·인수분해'],
+    ['1905.07682','회로 기법'],['2407.17966','회로 기법'],['2505.15917','회로 기법'],
+  ])
   function readPapers(xml) {
     const feed = new DOMParser().parseFromString(xml, 'application/xml')
     return [...feed.querySelectorAll('entry')].map(entry => {
@@ -173,7 +180,7 @@
       return {
         kind:'논문', title:field('title'), date:field('published'), url:'https://arxiv.org/abs/'+id,
         author:[...entry.querySelectorAll('author name')].map(n=>n.textContent).join(', '),
-        excerpt:field('summary'), updated:field('updated'),
+        excerpt:field('summary'), updated:field('updated'), core:corePapers.get(id.replace(/v\d+$/,'')),
       }
     })
   }
@@ -298,7 +305,7 @@
     const by = item.user ? (Object.hasOwn(archive.people,item.user) ? `<a href="${memberLink(item.user)}">@${esc(item.user)}</a>` : external('https://www.kaggle.com/'+encodeURIComponent(item.user),'@'+item.user)) : esc(item.author)
     return `<article class="material">
       <div class="source-type">${esc(item.kind)}</div>
-      <div><strong>${external(item.url,item.title)}</strong>
+      <div><strong>${external(item.url,item.title)}</strong>${item.core ? `<span class="core">핵심 · ${esc(item.core)}</span>` : ''}
       <div class="byline">${by || ''}</div>
       ${item.excerpt ? `<details><summary>${item.kind==='논문'?'초록':'설명'} 보기</summary><p>${esc(item.excerpt)}</p></details>` : ''}</div>
       <time>${esc(kst(item.date))}<small>${item.kind==='GitHub'?'최근 푸시':item.kind==='논문'?'arXiv 제출':'게시'}</small></time>
@@ -313,16 +320,16 @@
       <div class="heading"><h2>논문과 공개 자료</h2><span id="lib-total"></span></div>
       <div class="tools"><input id="lib-search" type="search" placeholder="제목 · 저자 · 초록 검색" aria-label="자료 검색">
       <select id="lib-kind" aria-label="자료 유형"><option value="">전체 자료</option>
-      ${['논문','GitHub','노트북','토론'].map(kind=>`<option>${kind}</option>`).join('')}</select></div>
-      <p class="hint">arXiv의 관련 연구, 대회명을 언급한 GitHub 저장소, Kaggle 대회 노트북과 토론을 모았습니다. GitHub는 최근 푸시 시각을 표시합니다.</p>
+      <option value="core">핵심 논문</option>${['논문','GitHub','노트북','토론'].map(kind=>`<option>${kind}</option>`).join('')}</select></div>
+      <p class="hint">arXiv의 관련 연구, 대회명을 언급한 GitHub 저장소, Kaggle 대회 노트북과 토론을 모았습니다. 핵심 논문은 대회 출제 논문이 다루는 1/√x, DQI, 화학 시뮬레이션 회로의 기반 연구입니다. GitHub는 최근 푸시 시각을 표시합니다.</p>
       <div id="lib-list"></div><button class="more" id="lib-more">더 보기 ↓</button></section>`
     const search=$('#lib-search'), kind=$('#lib-kind')
     search.value=state.query
     kind.value=state.kind
     function update() {
       const q=state.query.toLowerCase().trim()
-      const list=all.filter(w=>(!state.kind || w.kind===state.kind) &&
-        (!q || [w.title,w.author,w.user,w.excerpt,w.url].join(' ').toLowerCase().includes(q)))
+      const list=all.filter(w=>(!state.kind || (state.kind==='core' ? w.core : w.kind===state.kind)) &&
+        (!q || [w.title,w.author,w.user,w.excerpt,w.url,w.core].join(' ').toLowerCase().includes(q)))
       $('#lib-total').textContent=num(list.length)+'건'
       $('#lib-list').innerHTML=list.slice(0,state.limit).map(materialLine).join('') || '<p class="empty">일치하는 자료가 없습니다.</p>'
       $('#lib-more').hidden=list.length<=state.limit
